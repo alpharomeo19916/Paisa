@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's profile and personal finance preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User's verified email address.",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional profile avatar URL.",
+          "maxLength": 500
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code (e.g. INR).",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "currencySymbol": {
+          "type": "string",
+          "description": "Currency symbol (e.g. ₹).",
+          "minLength": 1,
+          "maxLength": 5
+        },
+        "monthStartDay": {
+          "type": "integer",
+          "description": "Day of month when budget period starts (1 to 31)."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Preferred UI color theme."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether initial setup has been completed or skipped."
+        },
+        "lastUsedAccountId": {
+          "type": "string",
+          "description": "ID of the last used account for quick entry.",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "currency",
+        "currencySymbol",
+        "monthStartDay",
+        "theme",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "A user's financial account (cash, bank, UPI wallet, or credit card).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "type": { "type": "string", "enum": ["cash", "bank", "upi", "credit_card"] },
+        "openingBalance": { "type": "integer", "description": "Opening balance in integer paise." },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "name", "type", "openingBalance", "archived", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "An income or expense category with icon and colour.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "kind": { "type": "string", "enum": ["income", "expense"] },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "colour": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "maxLength": 7 },
+        "archived": { "type": "boolean" },
+        "isDefault": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "name", "kind", "icon", "colour", "archived", "isDefault", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "An income, expense, or transfer entry stored in integer paise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["income", "expense", "transfer"] },
+        "amount": { "type": "integer", "description": "Positive amount in integer paise." },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "toAccountId": { "type": "string", "maxLength": 128 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "note": { "type": "string", "maxLength": 120 },
+        "recurringId": { "type": "string", "maxLength": 128 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "type",
+        "amount",
+        "accountId",
+        "date",
+        "note",
+        "isSample",
+        "createdAt",
+        "updatedAt",
+        "serverUpdatedAt"
+      ]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "A monthly category spending limit in integer paise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$", "maxLength": 7 },
+        "limit": { "type": "integer", "description": "Positive limit in integer paise." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "categoryId", "month", "limit", "updatedAt"]
+    },
+    "RecurringRule": {
+      "title": "RecurringRule",
+      "description": "A schedule for automatically generating recurring transactions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "templateType": { "type": "string", "enum": ["income", "expense", "transfer"] },
+        "templateAmount": { "type": "integer" },
+        "templateAccountId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "templateToAccountId": { "type": "string", "maxLength": 128 },
+        "templateCategoryId": { "type": "string", "maxLength": 128 },
+        "templateNote": { "type": "string", "maxLength": 120 },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly", "yearly"] },
+        "anchorDay": { "type": "integer" },
+        "nextDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "templateType",
+        "templateAmount",
+        "templateAccountId",
+        "templateNote",
+        "frequency",
+        "anchorDay",
+        "nextDate",
+        "active",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores each authenticated user's profile and app preferences."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "Accounts belonging to the user."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categories belonging to the user."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Transactions belonging to the user."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "Monthly budgets belonging to the user."
+    },
+    "/users/{userId}/recurringRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/RecurringRule" },
+      "description": "Recurring transaction rules belonging to the user."
+    }
+  }
+}
