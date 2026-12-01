@@ -222,8 +222,9 @@ export function DashboardPage() {
                   </div>
                   <div className="flex items-center gap-2.5 shrink-0">
                     <Button
+                      variant="secondary"
                       onClick={() => openAddTransaction('expense')}
-                      className="!bg-white !text-blue-950 hover:!bg-amber-50 border border-amber-200/60 shadow-sm"
+                      className="!bg-white !text-blue-950 hover:!bg-amber-50 !border-amber-200/70 shadow-sm"
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
                       <span>Add expense</span>
@@ -268,7 +269,7 @@ export function DashboardPage() {
                       Set a monthly budget to unlock your daily allowance
                     </h2>
                     <p className="mt-1 text-sm text-blue-100/90 max-w-2xl">
-                      Once you add a limit for Food, Groceries, or other categories, Paisa calculates
+                      Once you add a limit for Food, Groceries, or other categories, BudgetBeacon calculates
                       how much you can spend each day.
                     </p>
                   </div>

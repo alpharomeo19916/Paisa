@@ -62,7 +62,7 @@ export function AuthPage() {
         <div className="flex items-center gap-2.5">
           <RupeeMintSeal size="md" />
           <span className="font-display text-xl font-bold tracking-tight whitespace-nowrap">
-            Paisa
+            BudgetBeacon
           </span>
         </div>
 
@@ -90,7 +90,7 @@ export function AuthPage() {
                 Know what you spent, what is left, and where it went.
               </h1>
               <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-lg">
-                Welcome to Paisa. Sign in or create your profile so every account, daily expense,
+                Welcome to BudgetBeacon. Sign in or create your profile so every account, daily expense,
                 monthly budget, and recurring bill stays organized in one calm place.
               </p>
             </div>
@@ -153,7 +153,7 @@ export function AuthPage() {
               <form onSubmit={(e) => void handleGoogleAuth(e)} className="mt-6 space-y-4">
                 <div>
                   <h2 className="font-display text-xl font-semibold text-stone-900 dark:text-stone-100">
-                    {tab === 'login' ? 'Welcome back to Paisa' : 'Create your Paisa profile'}
+                    {tab === 'login' ? 'Welcome back to BudgetBeacon' : 'Create your BudgetBeacon profile'}
                   </h2>
                   <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
                     {tab === 'login'

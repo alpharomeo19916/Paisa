@@ -137,7 +137,7 @@ export function ProfilePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `paisa-profile-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `budgetbeacon-profile-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast({ message: 'Profile backup downloaded', tone: 'success' }, 2500);

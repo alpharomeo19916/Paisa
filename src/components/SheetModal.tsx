@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 interface SheetModalProps {
@@ -38,7 +39,7 @@ export function SheetModal({
 
   if (!isOpen) return null;
 
-  return (
+  const modalContent = (
     <div
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-[#0B0F17]/60 backdrop-blur-[2px] p-0 md:p-4"
       role="presentation"
@@ -76,8 +77,11 @@ export function SheetModal({
           </button>
         </div>
 
-        <div className="overflow-y-auto px-5 py-4 pb-6 pb-safe">{children}</div>
+        <div className="overflow-y-auto px-5 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">{children}</div>
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return modalContent;
+  return createPortal(modalContent, document.body);
 }

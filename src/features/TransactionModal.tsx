@@ -247,7 +247,7 @@ export function TransactionModal() {
                 </span>
               ) : null}
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-36 overflow-y-auto pr-0.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-40 sm:max-h-56 overflow-y-auto overflow-x-hidden -mx-1.5 px-1.5 py-1.5">
               {filteredCategories.map((cat) => (
                 <CategoryChip
                   key={cat.id}

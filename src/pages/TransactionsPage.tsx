@@ -271,6 +271,7 @@ export function TransactionsPage() {
                     >
                       <button
                         type="button"
+                        data-row-trigger="true"
                         onClick={() => openEditTransaction(tx)}
                         className="flex items-center gap-3 min-w-0 flex-1 text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 cursor-pointer"
                       >

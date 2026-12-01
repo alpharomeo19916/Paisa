@@ -33,7 +33,7 @@ export function buildDashboardGreeting(input: DashboardGreetingInput): Dashboard
   const firstName = extractFirstName(input.displayName);
   const timeGreeting = getTimeGreeting(input.hour);
 
-  const headline = firstName ? `${timeGreeting}, ${firstName}` : `${timeGreeting} — welcome to Paisa`;
+  const headline = firstName ? `${timeGreeting}, ${firstName}` : `${timeGreeting} — welcome to BudgetBeacon`;
 
   let subtitle: string;
   if (!input.hasTransactions) {
@@ -47,7 +47,7 @@ export function buildDashboardGreeting(input: DashboardGreetingInput): Dashboard
   }
 
   return {
-    eyebrow: `Paisa · ${input.periodLabel}`,
+    eyebrow: `BudgetBeacon · ${input.periodLabel}`,
     headline,
     subtitle,
   };

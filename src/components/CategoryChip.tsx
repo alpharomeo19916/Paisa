@@ -33,6 +33,7 @@ export function CategoryChip({
         type="button"
         onClick={onClick}
         aria-pressed={selected}
+        data-category-chip="true"
         className={`min-h-[44px] flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 ${
           selected
             ? 'border-blue-700 bg-blue-50/80 text-blue-950 dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-100'

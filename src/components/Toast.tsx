@@ -11,7 +11,7 @@ export function Toast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md"
+      className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md"
     >
       <div className="flex items-center justify-between gap-3 rounded-xl border border-stone-800 bg-stone-900 px-4 py-3 text-sm text-white shadow-lg dark:border-stone-700 dark:bg-[#192233]">
         <span className="font-medium">{toast.message}</span>

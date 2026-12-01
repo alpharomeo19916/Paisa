@@ -116,6 +116,7 @@ export function CategoryModal({ isOpen, onClose, editingCategory }: CategoryModa
                   type="button"
                   aria-label={`Select colour ${colour}`}
                   aria-pressed={active}
+                  data-picker-tile="true"
                   onClick={() => setValue('colour', colour, { shouldValidate: true })}
                   className={`h-10 w-10 rounded-xl flex items-center justify-center border-2 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 ${
                     active
@@ -143,6 +144,7 @@ export function CategoryModal({ isOpen, onClose, editingCategory }: CategoryModa
                   type="button"
                   aria-label={`Select ${iconKey} icon`}
                   aria-pressed={active}
+                  data-picker-tile="true"
                   onClick={() => setValue('icon', iconKey, { shouldValidate: true })}
                   className={`min-h-[44px] rounded-xl border flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 ${
                     active

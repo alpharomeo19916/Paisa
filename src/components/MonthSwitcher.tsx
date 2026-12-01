@@ -11,7 +11,10 @@ export function MonthSwitcher() {
   const isCurrent = selectedPeriod === currentPeriod;
 
   return (
-    <div className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-white p-1 dark:border-stone-800 dark:bg-[#121824]">
+    <div
+      data-month-switcher="true"
+      className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-white p-1 dark:border-stone-800 dark:bg-[#121824]"
+    >
       <button
         type="button"
         onClick={() => setSelectedPeriod(addMonthsToPeriod(selectedPeriod, -1))}

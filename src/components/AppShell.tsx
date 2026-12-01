@@ -47,7 +47,7 @@ export function AppShell({ children }: AppShellProps) {
           >
             <RupeeMintSeal size="sm" />
             <span className="font-display text-xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
-              Paisa
+              BudgetBeacon
             </span>
           </NavLink>
           <button
@@ -119,7 +119,7 @@ export function AppShell({ children }: AppShellProps) {
         >
           <RupeeMintSeal size="sm" />
           <span className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
-            Paisa
+            BudgetBeacon
           </span>
         </NavLink>
         <div className="flex items-center gap-1 -mr-2">
