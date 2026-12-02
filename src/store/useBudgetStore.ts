@@ -174,6 +174,12 @@ function applyThemeClass(theme: ThemeMode) {
   }
 }
 
+function applyCurrencySymbol(currencySymbol: string) {
+  if (typeof document === 'undefined') return;
+  const symbol = (currencySymbol || '₹').trim().slice(0, 5) || '₹';
+  document.documentElement.style.setProperty('--p-currency', JSON.stringify(symbol));
+}
+
 function readGuestModeFlag(): boolean {
   if (typeof window === 'undefined') return false;
   const autostart = new URLSearchParams(window.location.search).get('autostart') === '1';
@@ -370,6 +376,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
 
         const local = await loadLocalStateFromDexie();
         applyThemeClass(local.settings.theme);
+        applyCurrencySymbol(local.settings.currencySymbol);
         const currentPeriod = getPeriodForDate(getTodayLocal(), local.settings.monthStartDay);
 
         set({
@@ -411,6 +418,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
                   return;
                 }
                 applyThemeClass(refreshedLocal.settings.theme);
+                applyCurrencySymbol(refreshedLocal.settings.currencySymbol);
                 set({
                   authReady: true,
                   user: null,
@@ -588,6 +596,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
               }
 
               applyThemeClass(settings.theme);
+              applyCurrencySymbol(settings.currencySymbol);
               writeGuestModeFlag(false);
 
               set({
@@ -621,6 +630,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
                       ? data.photoURL
                       : prev.user?.photoURL;
                   applyThemeClass(nextSettings.theme);
+                  applyCurrencySymbol(nextSettings.currencySymbol);
                   db.settings.put(nextSettings).catch(() => {});
                   set({
                     settings: nextSettings,
@@ -731,6 +741,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
       }
 
       const cleanState = buildSignedOutCacheState(get().settings.theme);
+      applyCurrencySymbol(cleanState.settings.currencySymbol);
 
       // Clear user session & fatalError immediately so protected UI exits cleanly
       set({
@@ -1333,6 +1344,9 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
       if (patch.theme) {
         applyThemeClass(patch.theme);
       }
+      if (patch.currencySymbol !== undefined) {
+        applyCurrencySymbol(next.currencySymbol);
+      }
       const nextPeriod =
         patch.monthStartDay !== undefined
           ? getPeriodForDate(getTodayLocal(), next.monthStartDay)
@@ -1399,6 +1413,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
         await db.settings.put(nextSettings);
       });
 
+      applyCurrencySymbol(nextSettings.currencySymbol);
       set({
         accounts: nextAccounts,
         budgets: nextBudgets,
@@ -1608,6 +1623,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
       });
 
       applyThemeClass(normalizedPayload.settings.theme);
+      applyCurrencySymbol(normalizedPayload.settings.currencySymbol);
       set({
         accounts: restoredAccounts,
         categories: normalizedPayload.categories,
@@ -1653,6 +1669,7 @@ export const useBudgetStore = create<BudgetStore>((set, get) => {
         settings: nextSettings,
       });
 
+      applyCurrencySymbol(nextSettings.currencySymbol);
       set({
         accounts: defaultAccounts,
         categories: [...DEFAULT_CATEGORIES],

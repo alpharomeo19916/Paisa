@@ -88,6 +88,14 @@ describe('Money formatting & parsing (integer paise + Indian grouping)', () => {
     expect(parseRupeesToPaise('10.123')).toBeNull();
     expect(parseRupeesToPaise('abc')).toBeNull();
   });
+
+  it('formats and parses USD and EUR currency symbols accurately', () => {
+    expect(formatPaise(0, { currencySymbol: '$' })).toBe('$0.00');
+    expect(formatPaise(2500, { currencySymbol: '$', showSign: 'always' })).toBe('+$25.00');
+    expect(formatPaise(-2500, { currencySymbol: '€' })).toBe('-€25.00');
+    expect(parseRupeesToPaise('$250.50')).toBe(25050);
+    expect(parseRupeesToPaise('€1,200.00')).toBe(120000);
+  });
 });
 
 describe('Account balances & transfers', () => {

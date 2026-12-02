@@ -122,7 +122,7 @@ export function OnboardingFlow() {
       <div className="mx-auto w-full max-w-xl space-y-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <RupeeMintSeal size="md" />
+            <RupeeMintSeal size="md" currencySymbol={currencySymbol} />
             <span className="font-display text-xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
               BudgetBeacon
             </span>

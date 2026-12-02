@@ -384,7 +384,7 @@ main button.rounded-2xl.border {
 
 /* ---------- Symbols and decoration ---------- */
 .mint-gold-border::after {
-  content: '₹';
+  content: var(--p-currency, '₹');
   position: absolute;
   right: 22%;
   bottom: -52px;
@@ -394,7 +394,7 @@ main button.rounded-2xl.border {
   pointer-events: none;
 }
 .grid.sm\:grid-cols-3 > .rounded-2xl::after {
-  content: '₹';
+  content: var(--p-currency, '₹');
   position: absolute;
   right: 14px;
   bottom: -18px;

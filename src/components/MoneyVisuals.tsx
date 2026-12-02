@@ -1,3 +1,5 @@
+import { useBudgetStore } from '../store/useBudgetStore';
+
 interface CornerFiligreeProps {
   tone?: 'teal' | 'gold' | 'slate';
 }
@@ -78,10 +80,18 @@ export function GuillocheWavePattern() {
 interface RupeeMintSealProps {
   size?: 'sm' | 'md' | 'lg';
   tone?: 'gold' | 'teal';
+  currencySymbol?: string;
   className?: string;
 }
 
-export function RupeeMintSeal({ size = 'md', tone = 'teal', className = '' }: RupeeMintSealProps) {
+export function RupeeMintSeal({
+  size = 'md',
+  tone = 'teal',
+  currencySymbol,
+  className = '',
+}: RupeeMintSealProps) {
+  const storeSymbol = useBudgetStore((s) => s.settings.currencySymbol);
+  const symbol = currencySymbol ?? storeSymbol ?? '₹';
   const dims =
     size === 'sm' ? 'h-8 w-8' : size === 'lg' ? 'h-12 w-12' : 'h-10 w-10';
   const colors =
@@ -104,19 +114,43 @@ export function RupeeMintSeal({ size = 'md', tone = 'teal', className = '' }: Ru
           strokeDasharray="2 2.2"
         />
         <circle cx="16" cy="16" r="10.25" stroke="currentColor" strokeWidth="1" opacity="0.65" />
-        <path
-          d="M11.5 10.5H20.5M11.5 14H20.5M15.2 10.5C17.4 10.5 18.8 11.7 18.8 13.7C18.8 15.8 17.3 17.1 14.8 17.1H12.2L18.4 22.5"
-          stroke="currentColor"
-          strokeWidth="1.85"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        {symbol === '₹' ? (
+          <path
+            d="M11.5 10.5H20.5M11.5 14H20.5M15.2 10.5C17.4 10.5 18.8 11.7 18.8 13.7C18.8 15.8 17.3 17.1 14.8 17.1H12.2L18.4 22.5"
+            stroke="currentColor"
+            strokeWidth="1.85"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <text
+            x="16"
+            y="16.5"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="currentColor"
+            fontSize="14.5"
+            fontWeight="800"
+            fontFamily="Sora, Manrope, system-ui, sans-serif"
+          >
+            {symbol}
+          </text>
+        )}
       </svg>
     </span>
   );
 }
 
-export function CoinStackIllustration({ className = '' }: { className?: string }) {
+export function CoinStackIllustration({
+  currencySymbol,
+  className = '',
+}: {
+  currencySymbol?: string;
+  className?: string;
+}) {
+  const storeSymbol = useBudgetStore((s) => s.settings.currencySymbol);
+  const symbol = currencySymbol ?? storeSymbol ?? '₹';
+
   return (
     <svg
       aria-hidden="true"
@@ -146,7 +180,7 @@ export function CoinStackIllustration({ className = '' }: { className?: string }
         strokeDasharray="2 2"
         opacity="0.7"
       />
-      {/* Front rupee coin */}
+      {/* Front currency coin */}
       <circle
         cx="31"
         cy="29"
@@ -156,13 +190,28 @@ export function CoinStackIllustration({ className = '' }: { className?: string }
         className="fill-amber-50 dark:fill-[#111724]"
       />
       <circle cx="31" cy="29" r="8" stroke="currentColor" strokeWidth="1" opacity="0.55" />
-      <path
-        d="M27.8 25.2H34.2M27.8 27.9H34.2M30.5 25.2C32 25.2 33 26.1 33 27.6C33 29.2 31.9 30.1 30.1 30.1H28.4L32.8 34"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {symbol === '₹' ? (
+        <path
+          d="M27.8 25.2H34.2M27.8 27.9H34.2M30.5 25.2C32 25.2 33 26.1 33 27.6C33 29.2 31.9 30.1 30.1 30.1H28.4L32.8 34"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ) : (
+        <text
+          x="31"
+          y="29.5"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="currentColor"
+          fontSize="11.5"
+          fontWeight="800"
+          fontFamily="Sora, Manrope, system-ui, sans-serif"
+        >
+          {symbol}
+        </text>
+      )}
     </svg>
   );
 }

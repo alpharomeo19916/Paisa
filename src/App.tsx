@@ -48,10 +48,16 @@ function AppRoutes() {
   const user = useBudgetStore((s) => s.user);
   const fatalError = useBudgetStore((s) => s.fatalError);
   const init = useBudgetStore((s) => s.init);
+  const currencySymbol = useBudgetStore((s) => s.settings.currencySymbol);
 
   useEffect(() => {
     void init();
   }, [init]);
+
+  useEffect(() => {
+    const symbol = (currencySymbol || '₹').trim().slice(0, 5) || '₹';
+    document.documentElement.style.setProperty('--p-currency', JSON.stringify(symbol));
+  }, [currencySymbol]);
 
   if (fatalError) {
     throw fatalError;

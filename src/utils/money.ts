@@ -65,7 +65,7 @@ export function paiseToRupeeInput(paise: number): string {
  * Returns null if invalid or has more than 2 decimal places.
  */
 export function parseRupeesToPaise(raw: string): number | null {
-  const cleaned = raw.replace(/,/g, '').replace(/₹/g, '').trim();
+  const cleaned = raw.replace(/,/g, '').replace(/[₹$€£]/g, '').trim();
   if (!cleaned) return null;
   if (!/^-?\d+(\.\d{1,2})?$/.test(cleaned)) {
     return null;
