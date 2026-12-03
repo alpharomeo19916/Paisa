@@ -180,7 +180,7 @@ export function SettingsPage() {
   const handleExportJson = () => {
     const payload = exportBackup();
     downloadTextFile(
-      `budgetbeacon-backup-${getTodayLocal()}.json`,
+      `e-wallet-backup-${getTodayLocal()}.json`,
       JSON.stringify(payload, null, 2),
       'application/json'
     );
@@ -189,7 +189,7 @@ export function SettingsPage() {
 
   const handleExportCsv = () => {
     const csv = buildTransactionsCsv(transactions, accounts, categories);
-    downloadTextFile(`budgetbeacon-transactions-${getTodayLocal()}.csv`, csv, 'text/csv;charset=utf-8');
+    downloadTextFile(`e-wallet-transactions-${getTodayLocal()}.csv`, csv, 'text/csv;charset=utf-8');
     showToast({ message: 'CSV exported', tone: 'success' });
   };
 

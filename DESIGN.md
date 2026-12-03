@@ -1,4 +1,4 @@
-# BudgetBeacon — Design System & UI Architecture
+# e-wallet — Design System & UI Architecture
 
 > **Visual Identity:** Sovereign Navy & Warm Ivory Ledger  
 > **Domain:** Calm, mobile-first personal finance & daily budget ledger in Indian rupees (`₹`)
@@ -7,7 +7,7 @@
 
 ## 1. Design Philosophy & Principles
 
-BudgetBeacon is built to answer three financial questions in under two seconds: **What did I spend? What is left? Where did it go?**
+e-wallet is built to answer three financial questions in under two seconds: **What did I spend? What is left? Where did it go?**
 
 1. **Calm Treasury Craft:** Financial apps should feel like a composed personal passbook rather than a noisy trading terminal. Warm cotton-ivory paper in light mode and deep obsidian ink in dark mode anchor the canvas, while ornate banknote filigree and guilloché curves are reserved strictly for focal treasury cards (the Dashboard Safe-to-Spend centerpiece and Auth/Profile passbook cards).
 2. **Numeric Clarity First:** Every monetary amount uses tabular monospace figures (`JetBrains Mono`, `tabular-nums`) and Indian digit grouping (`₹1,23,456.50`), stored internally as integer paise (`1050` = `₹10.50`) to guarantee zero floating-point drift.
@@ -18,7 +18,7 @@ BudgetBeacon is built to answer three financial questions in under two seconds: 
 
 ## 2. Color System
 
-BudgetBeacon uses a disciplined **60 / 30 / 10** color distribution across both light and dark modes (`@custom-variant dark (&:where(.dark, .dark *));` in `src/index.css`).
+e-wallet uses a disciplined **60 / 30 / 10** color distribution across both light and dark modes (`@custom-variant dark (&:where(.dark, .dark *));` in `src/index.css`).
 
 ### Canvas, Surfaces & Chrome
 
@@ -63,7 +63,7 @@ Three intentional font families loaded via Google Fonts (`index.html`):
 
 | Role | Font Family | CSS Class | Usage |
 | :--- | :--- | :--- | :--- |
-| **Display & Brand** | `Fraunces` (600, 700) | `.font-display` | `BudgetBeacon` wordmark, page titles, Dashboard welcome headline, Auth hero headline |
+| **Display & Brand** | `Fraunces` (600, 700) | `.font-display` | `e-wallet` wordmark, page titles, Dashboard welcome headline, Auth hero headline |
 | **UI & Body Prose** | `Plus Jakarta Sans` (400, 500, 600, 700) | Root `html` font | Navigation, form labels, buttons, transaction descriptions, empty states |
 | **Ledger & Numbers** | `JetBrains Mono` (500, 600, 700) | `.font-ledger` + `.tabular-nums` | All currency amounts, KPI figures, Safe-to-Spend value, percentages, budget counts |
 
@@ -94,8 +94,8 @@ Three intentional font families loaded via Google Fonts (`index.html`):
 
 | Breakpoint | Navigation Pattern | Sticky / Fixed Chrome Budget |
 | :--- | :--- | :--- |
-| **Mobile (`< 768px`, tested down to `360px`)** | Sticky `52px` top header (`BudgetBeacon` lockup + theme toggle + Profile avatar) + fixed `64px` 5-tab bottom navigation bar with active top indicator pill (`Dashboard`, `Transactions`, `Budgets`, `Reports`, `Settings`) + `56px` Floating `+` button (`bottom-20 right-4`) | Combined header + bottom nav stay compact (`<= 15%` viewport height) with `pb-32` main scroll clearance and `pb-safe` inset support |
-| **Desktop (`>= 768px`)** | Sticky `256px` (`md:w-64`) left sidebar (`BudgetBeacon` header + theme toggle, full-width `+ Add entry` primary CTA, 5 vertical nav links, perforated `.ledger-rule` divider, left-corner `ProfileMenu`) + `max-w-6xl` fluid content canvas + `bottom-7 right-7` Floating `+` button | Zero horizontal scrolling across all viewports |
+| **Mobile (`< 768px`, tested down to `360px`)** | Sticky `52px` top header (`e-wallet` lockup + theme toggle + Profile avatar) + fixed `64px` 5-tab bottom navigation bar with active top indicator pill (`Dashboard`, `Transactions`, `Budgets`, `Reports`, `Settings`) + `56px` Floating `+` button (`bottom-20 right-4`) | Combined header + bottom nav stay compact (`<= 15%` viewport height) with `pb-32` main scroll clearance and `pb-safe` inset support |
+| **Desktop (`>= 768px`)** | Sticky `256px` (`md:w-64`) left sidebar (`e-wallet` header + theme toggle, full-width `+ Add entry` primary CTA, 5 vertical nav links, perforated `.ledger-rule` divider, left-corner `ProfileMenu`) + `max-w-6xl` fluid content canvas + `bottom-7 right-7` Floating `+` button | Zero horizontal scrolling across all viewports |
 
 ---
 
@@ -121,10 +121,10 @@ Three intentional font families loaded via Google Fonts (`index.html`):
 
 ## 7. Screen Blueprints
 
-1. **Auth (`/login` — `AuthPage.tsx`):** Two-column editorial split pairing BudgetBeacon's value proposition on the left with a banknote-filigree `Log in` / `Sign up` passbook card on the right (Google Auth + `Continue without account (local only)`).
+1. **Auth (`/login` — `AuthPage.tsx`):** Two-column editorial split pairing e-wallet's value proposition on the left with a banknote-filigree `Log in` / `Sign up` passbook card on the right (Google Auth + `Continue without account (local only)`).
 2. **Onboarding (`OnboardingFlow.tsx`):** Centered `max-w-xl` card with a 3-segment visual progress bar (`Currency` → `Accounts & opening balances` → `Monthly budgets`) plus one-click `Load sample data` and `Skip setup`.
 3. **Dashboard (`/` — `DashboardPage.tsx`):**
-   - **Welcome Header:** Personalized time-of-day greeting (`Good morning, <FirstName>` or `Good morning — welcome to BudgetBeacon` via `src/logic/greeting.ts`) + contextual budget status subtitle + `MonthSwitcher`.
+   - **Welcome Header:** Personalized time-of-day greeting (`Good morning, <FirstName>` or `Good morning — welcome to e-wallet` via `src/logic/greeting.ts`) + contextual budget status subtitle + `MonthSwitcher`.
    - **Hero Treasury Card:** `Safe to spend per day`, remaining budget total, days left in period, inline `Budget pace` bar (`% used`), and high-contrast `+ Add expense` button.
    - **KPI Trio:** `Total balance`, `Income this period` (with net cashflow subtext), and `Spent this period` (with savings rate subtext).
    - **Detail Grid (5 / 7 split on desktop):** `Accounts` & `Top budgets` on the left; `Recent entries` on the right.

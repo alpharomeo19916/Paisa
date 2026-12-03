@@ -248,7 +248,7 @@ export function ReportsPage() {
 
   const handleExportCsv = () => {
     const csv = buildTransactionsCsv(rangeTransactions, accounts, categories);
-    downloadTextFile(`budgetbeacon-${startDate}-to-${endDate}.csv`, csv, 'text/csv;charset=utf-8');
+    downloadTextFile(`e-wallet-${startDate}-to-${endDate}.csv`, csv, 'text/csv;charset=utf-8');
     showToast({
       message: `Exported ${rangeTransactions.length} entries to CSV`,
       tone: 'success',

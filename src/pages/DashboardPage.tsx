@@ -269,7 +269,7 @@ export function DashboardPage() {
                       Set a monthly budget to unlock your daily allowance
                     </h2>
                     <p className="mt-1 text-sm text-blue-100/90 max-w-2xl">
-                      Once you add a limit for Food, Groceries, or other categories, BudgetBeacon calculates
+                      Once you add a limit for Food, Groceries, or other categories, e-wallet calculates
                       how much you can spend each day.
                     </p>
                   </div>

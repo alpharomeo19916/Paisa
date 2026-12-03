@@ -124,7 +124,7 @@ export function OnboardingFlow() {
           <div className="flex items-center gap-2.5">
             <RupeeMintSeal size="md" currencySymbol={currencySymbol} />
             <span className="font-display text-xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
-              BudgetBeacon
+              e-wallet
             </span>
           </div>
           <Button variant="ghost" size="sm" onClick={() => void handleSkipAll()} disabled={busy}>
@@ -163,7 +163,7 @@ export function OnboardingFlow() {
             <div className="space-y-5">
               <div>
                 <h1 className="font-display text-2xl font-semibold text-stone-900 dark:text-stone-100 text-balance">
-                  Welcome to BudgetBeacon — your calm rupee ledger
+                  Welcome to e-wallet — your calm rupee ledger
                 </h1>
                 <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
                   All your numbers stay private and synchronized. Start fresh in three quick steps

@@ -103,7 +103,7 @@
 }
 
 /* =====================================================================
-   BUDGETBEACON PREMIUM THEME
+   E-WALLET PREMIUM THEME
    Visual-only layer. It is unlayered, so it wins over Tailwind utilities.
    Delete everything below this line to get the old look back.
    ===================================================================== */
@@ -515,6 +515,40 @@ button:focus-visible, a:focus-visible, select:focus-visible {
   to { transform: translateX(100%); }
 }
 
+/* ---------- Auth page polish & ambient motion ---------- */
+.auth-orb-slow {
+  animation: p-orb-float 16s ease-in-out infinite;
+}
+
+.auth-orb-reverse {
+  animation: p-orb-float 20s ease-in-out infinite reverse;
+}
+
+@keyframes p-orb-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -22px, 0) scale(1.06); }
+}
+
+.auth-panel-swap {
+  animation: p-rise 0.24s var(--p-ease) backwards;
+}
+
+.auth-btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 0.65s var(--p-ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .auth-btn-sheen:hover::after {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   button:hover, a:hover, select option:hover { scale: none !important; translate: none !important; }
   .recharts-bar-rectangle path,
@@ -522,7 +556,13 @@ button:focus-visible, a:focus-visible, select:focus-visible {
   .recharts-tooltip-wrapper {
     transition: none !important;
   }
-  [data-report-row]:hover [data-report-bar]::after {
+  [data-report-row]:hover [data-report-bar]::after,
+  .auth-orb-slow,
+  .auth-orb-reverse,
+  .auth-panel-swap {
     animation: none !important;
+  }
+  .auth-btn-sheen::after {
+    display: none !important;
   }
 }

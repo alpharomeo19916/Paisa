@@ -30,7 +30,7 @@ test('buildDashboardGreeting personalizes headline and contextual subtitle', () 
     periodLabel: 'November 2026',
   });
   assert.equal(signedInMorning.headline, 'Good morning, Aarav');
-  assert.equal(signedInMorning.eyebrow, 'BudgetBeacon · November 2026');
+  assert.equal(signedInMorning.eyebrow, 'e-wallet · November 2026');
   assert.match(signedInMorning.subtitle, /on track/i);
 
   const guestEmpty = buildDashboardGreeting({
@@ -42,7 +42,7 @@ test('buildDashboardGreeting personalizes headline and contextual subtitle', () 
     totalRemaining: 0,
     periodLabel: 'November 2026',
   });
-  assert.equal(guestEmpty.headline, 'Good evening — welcome to BudgetBeacon');
+  assert.equal(guestEmpty.headline, 'Good evening — welcome to e-wallet');
   assert.match(guestEmpty.subtitle, /first entry/i);
 
   const overBudget = buildDashboardGreeting({
